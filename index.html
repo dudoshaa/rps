@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rock Paper Scissor</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <div class="left">
+          <a class="site__name" href="#">RPS</a>
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <div class="center">
+          <ul class="score__wrapper">
+            <li class="score__item">
+              <span>Your score:</span> <span id="your-score">0</span>
+            </li>
+            <li class="score__item">
+              <span>Computer score:</span>
+              <span id="computer__score">0</span>
+            </li>
+          </ul>
+        </div>
+        <button class="right" id="restart">
+          <i class="fa-solid fa-arrow-rotate-right"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <div class="container">
+        <div class="handle__wrapper" id="handle">
+          <button class="rock">
+            <img
+              id="rock"
+              src="./images/rock.svg"
+              alt=""
+              width="68"
+              height="80"
+            />
+          </button>
+          <button class="scissors">
+            <img
+              id="scissors"
+              src="./images/scissors.svg"
+              alt=""
+              width="68"
+              height="80"
+            />
+          </button>
+          <button class="paper">
+            <img
+              id="paper"
+              src="./images/paper.svg"
+              alt=""
+              width="68"
+              height="80"
+            />
+          </button>
+        </div>
+      </div>
+      <div class="container select__wrapper" id="select">
+        <span class="select" id="select-player">
+          <img
+            src="./images/scissors.svg"
+            alt=""
+            width="150"
+            height="180"
+            class="playerChoice"
+          />
+        </span>
+
+        <span class="select" id="select-comp">
+          <img
+            src="./images/rock.svg"
+            alt=""
+            width="150"
+            height="180"
+            class="computerChoice"
+          />
+        </span>
+      </div>
+
+      <p class="container text" id="text"></p>
+    </main>
+
+    <footer class="footer"></footer>
+    <script src="./app.js"></script>
+  </body>
+</html>

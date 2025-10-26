@@ -1,0 +1,256 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0f0f0f, #000);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 1s ease-in forwards;
+  overflow-x: hidden;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+.header {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  animation: fadeIn 1s ease-in;
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site__name {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 2px;
+  transition: 0.3s ease;
+}
+
+.site__name:hover {
+  color: #00d8ff;
+}
+
+.fa-gamepad {
+  margin-left: 10px;
+  color: #00d8ff;
+  font-size: 1.5rem;
+}
+
+.score__wrapper {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.score__item {
+  font-size: 1rem;
+  color: #ddd;
+  transition: color 0.3s;
+}
+
+
+@keyframes scoreGlow {
+  0% {
+    color: #00d8ff;
+    text-shadow: 0 0 10px #00d8ff;
+  }
+  100% {
+    color: #ddd;
+    text-shadow: none;
+  }
+}
+
+.score__item.glow {
+  animation: scoreGlow 0.8s ease-out;
+}
+
+#restart {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#restart:hover {
+  color: #00d8ff;
+  transform: rotate(180deg);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3rem;
+  text-align: center;
+  padding: 2rem 0;
+  animation: fadeIn 1.5s ease-in;
+}
+
+
+.handle__wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.handle__wrapper button {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  animation: fadeIn 1s ease-in;
+}
+
+.handle__wrapper button:hover {
+  background: rgba(0, 216, 255, 0.1);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 10px rgba(0, 216, 255, 0.2);
+}
+
+.handle__wrapper img {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  transition: 0.3s;
+}
+
+.handle__wrapper button:hover img {
+  opacity: 1;
+}
+
+.select__wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  margin-top: 50px;
+}
+
+
+.playerChoice {
+  transform: rotate(0deg);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.computerChoice {
+  transform: scaleX(-1);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.winner {
+  animation: winEffect 0.6s ease-in-out;
+  filter: drop-shadow(0 0 25px red);
+}
+
+
+@keyframes winEffect {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.15) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(5deg);
+  }
+  75% {
+    transform: scale(1.15) rotate(-5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.playerChoice.shake,
+.computerChoice.shake {
+  animation: shake 0.6s ease-in-out infinite;
+}
+
+.text {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: #00d8ff;
+  margin-top: 1rem;
+  text-shadow: 0 0 8px rgba(0, 216, 255, 0.4);
+  animation: fadeIn 2s ease-in;
+}
+
+/* FOOTER */
+.footer {
+  padding: 1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #888;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  animation: fadeIn 1.5s ease-in;
+}
+
+
+@media (max-width: 768px) {
+  .handle__wrapper {
+    gap: 1rem;
+  }
+
+  .handle__wrapper button {
+    padding: 0.8rem;
+  }
+
+  .select img {
+    width: 100px;
+    height: 120px;
+  }
+
+  .text {
+    font-size: 1.2rem;
+  }
+}
